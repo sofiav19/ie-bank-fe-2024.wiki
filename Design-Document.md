@@ -48,6 +48,8 @@ Interface: Exposes RESTful endpoints that are consumed by the frontend. It also 
 
 ## Infrastructure Architecture Design
 **TODO:** Draw a diagram that depicts the infrastructure architecture design of the system for each environment.
+![image](https://github.com/user-attachments/assets/08dee4e7-14d0-4e8f-97e6-9365637b19c9)
+
 
 Below, provide a description of all the necessary components, include a description of the configuration that will be enabled for each infrastructure component.
 
