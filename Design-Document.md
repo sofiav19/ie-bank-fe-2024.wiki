@@ -1,9 +1,13 @@
 # Introduction
 **TODO:** Provide a Product Description.
-Documentation of the current bank account management system and its improvement.
-This system will allow our workers to create, delete, edit accounts.
-Furthermore, the system will be deployed on Azure. And will include a User Acceptance Testing (UAT) environment so we can test before deploying. 
-This is needed because 
+The bank account management system for IE Bank Corp is being developed for the easy management of our customers bank accounts. 
+The system allows users to create, delete, update, display and search for accounts and it is secured and monitorized on Azure.
+
+This new upgrade from the IT team will focus on adding some new website features such as adding the country field for each bank account, ensuring better categorization and reporting, and having a home page to ensure a more smooth experience. The system will also have Unit and Functional Tests, ensure a good version control management, enable Azure Application Insights for monitoring and Deploy the User Acceptance Testing (UAT) environment 
+
+The primary objective of this project is to build a robust, scalable, and secure bank account management system that simplifies the management of customer data respecting regulations. We aim for a better performance and better experience for users and administrators.
+
+This development effort also addresses existing technical debt, ensuring that the application meets modern standards for security, testing, and deployment, while enabling continuous integration and delivery pipelines to facilitate faster updates and maintenance.
 
 Guidelines:
 - Describe why the software (or upgrade) is being developed.
@@ -16,6 +20,10 @@ This section should also summarize the decision to develop software of a particu
 
 ## Assumptions
 **TODO:** Provide a list of assumptions that are made in the design of the software.
+- The current version of the bank account management system is operational and accessible for development and testing.
+- Azure services are provisioned or can be easily set up to monitor the application.
+- The development team will have access to GitHub and are familiar with using GitHub flow as the branch-based workflow strategy.
+- There will be a testing framework in place to develop unit tests and functional tests for the backend API code.
 
 Assumptions are statements about future situations, beyond the control of the project, whose outcome influences the success of a project. Identify basic assumptions upon which the specific software requirements depend, such that if the assumptions change, the requirements also change.
 
@@ -28,6 +36,12 @@ Examples of assumptions:
 
 ## Constraints
 **TODO:** Provide a list of constraints that are imposed on the design of the software.
+-  The timeline for deploying the new functionality, completing tests, and addressing technical debt is tight, with a specific deadline for releasing the application into UAT.
+- The backend is coded in python using flask, this might limit the development of better f eatures from other programming languages and frameworks.
+Impact: The choice of tools and frameworks for building features and ensuring compatibility is limited to Python and Flask, potentially ruling out other technologies that might otherwise offer more optimal solutions.
+- The current system's architecture is poorly documented, which may slow down development and testing due to limited knowledge transfer from the previous developer.
+- The project must follow the organization’s standard tools and workflows, including GitHub Flow for version control, PostgreSQL for the database, and Azure for cloud hosting and monitoring
+-The system must comply with internal IE Bank Corp policies on data management, security, and auditing. Additionally, it must follow external regulations such as GDPR, CCPA, and local banking laws. Which limits how data can be treated. 
 
 Constraints are conditions outside the control of the project that limit the design alternatives. These may include:
 - Standards (including hardware and software) imposed on the solution
