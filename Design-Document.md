@@ -108,18 +108,34 @@ A Requirements Traceability Matrix (RTM) helps track the requirements and featur
 
 ## Security
 **TODO:** Describe 5 non-functional requirements for application system security controls applied for each environment.
+Secrets github
 
 Reference links:
 - [Azure App Service Security](https://learn.microsoft.com/en-us/azure/app-service/overview-security)
 
 ## Availability and Reliability
 **TODO:** Describe 5 non-functional requirements for system availability and reliability.
+System Uptime: the system ensures an uptime of 99.9% or higher in the production environment, ensuring the application is available to users for most of the time. This ensures customer trust and operational efficiency.
+
+Automatic Failover and Redundancy: The system must have an automatic failover mechanism in place, ensuring that if one service or server instance fails, another instance immediately takes over without affecting the availability of the system. Redundancy must be implemented for critical services such as databases and web services. This will be ensured by azure availability zones
+
+Scalable Infrastructure: The system must be able to scale up or down automatically based on the load. This ensures high availability under varying loads without manual intervention so preventing downtime due to resource exhaustion.
+Reference: [Azure Auto-Scaling](https://learn.microsoft.com/en-us/azure/monitor/autoscale/autoscale-get-started)
 
 Reference links:
 - [Azure Reliability Overview](https://learn.microsoft.com/en-us/azure/reliability/overview)
 
 ## Recoverability
 **TODO:** Describe 5 non-functional requirements for system recoverability.
+Regular Backup and Recovery Plan: The system must perform regular backups of critical data (e.g., daily backups for databases) and ensure a recovery plan is in place. Data recovery should be possible within a maximum of 15 minutes to restore functionality in the event of data loss or system failure. Regular backups ensure that data loss is minimal and that the system can be restored quickly in the event of a failure or disaster.
+
+The system must implement data replication across multiple geographic locations to ensure near-real-time synchronization of live data with minimal data loss in the event of a failure. The replication should provide geo-redundant storage (GRS), ensuring that data is replicated to a secondary region, maintaining availability in case of a regional outage
+
+Recovery time objective: the system must be able to be able to recover from a disaster in 1 hour. 
+
+Recovery point objective: the system must be able to in lose data only 15 minutes within the last backup.
+
+Disaster Recovery Testing: The system must do regular disaster recovery drills and tests at least once every six months. These tests should simulate various failure scenarios (e.g., server crash, regional outage) to verify that the disaster recovery procedures work as expected and that recovery goals (RTO and RPO) are met.
 
 Reference links:
 - [Disaster Recovery Overview](https://learn.microsoft.com/en-us/azure/reliability/disaster-recovery-overview)
