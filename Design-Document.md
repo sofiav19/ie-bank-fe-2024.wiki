@@ -43,6 +43,8 @@ Constraints are conditions outside the control of the project that limit the des
 
 ## System Context
 **TODO:** Describe the functions of each component and identify the respective interfaces (frontend, backend, database).
+Backend: he backend is responsible for handling business logic, including the addition of the "country" field to account data. It processes API requests from the frontend, manages bank account operations, and interacts with the database. The backend also logs events and system behaviors for monitoring and debugging.
+Interface: Exposes RESTful endpoints that are consumed by the frontend. It also interacts with the database for storing and retrieving bank account data.
 
 ## Infrastructure Architecture Design
 **TODO:** Draw a diagram that depicts the infrastructure architecture design of the system for each environment.
