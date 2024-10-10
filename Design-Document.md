@@ -62,7 +62,6 @@ Interface: Exposes RESTful endpoints that are consumed by the frontend. It also 
 
 ## Infrastructure Architecture Design
 **TODO:** Draw a diagram that depicts the infrastructure architecture design of the system for each environment.
-![image](https://github.com/user-attachments/assets/08dee4e7-14d0-4e8f-97e6-9365637b19c9)
 ![image](https://github.com/user-attachments/assets/28c812da-a8a7-482f-b661-a4ced032ca6c)
 
 We have 3 github repositories, one for the front-end 'ie-bank-fe-2024', one for the back-end 'ie-bank-be-2024', and one for the infrastructure on Azure 'ie-bank-infra-2024, all 3 are integrated with azure via github as secrets (AZURE_CREDENTIALS) to allow authentication and deployement.
