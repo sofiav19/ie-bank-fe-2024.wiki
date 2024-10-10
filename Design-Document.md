@@ -63,9 +63,23 @@ Interface: Exposes RESTful endpoints that are consumed by the frontend. It also 
 ## Infrastructure Architecture Design
 **TODO:** Draw a diagram that depicts the infrastructure architecture design of the system for each environment.
 ![image](https://github.com/user-attachments/assets/08dee4e7-14d0-4e8f-97e6-9365637b19c9)
-![image](https://github.com/user-attachments/assets/1dfc1960-34af-40b0-accf-d2ebd3025c48)
+![image](https://github.com/user-attachments/assets/28c812da-a8a7-482f-b661-a4ced032ca6c)
 
+We have 3 github repositories, one for the front-end 'ie-bank-fe-2024', one for the back-end 'ie-bank-be-2024', and one for the infrastructure on Azure 'ie-bank-infra-2024, all 3 are integrated with azure via github as secrets (AZURE_CREDENTIALS) to allow authentication and deployement.
 
+Inside the azure subcription, we have 3 resource groups: BCSAI2024-DEVOPS-STUDENTS-A-DEV which contains development resources, BCSAI2024-DEVOPS-STUDENTS-A-UAT which contains UAT resources and BCSAI2024-DEVOPS-STUDENTS-A-PROD which contains production resources. 
+
+In the azure app service plan we have both app services for the front end and back end to host our website on the 3 environments (dev, uat and prod). We will be using a Basic Plan B1 for both development and production. On the backend, the file that contains the flask app is denoted with the variable FLASK_APP, FLASK_DEBUG controls if debugging is enabled or not, and DBHOST, DBNAME, DBPASS, and DBUSER poinst to the database connection details.
+
+The postgreSQL Server is the PostgreSQL server that manages the Postgre Database to store the data for the application. On development, svitroica-dbsrv-dev is the server name and svitorica-db-dev the name of the database. On UAT, svitroica-dbsrv-uat is the server name and svitorica-db-uat the name of the database. On Production,svitroica-dbsrv is the server name and svitorica-db the name of the database. The SKU is Standard_B1ms, it has 32GB of storage and basic backup, up to 7 days of retention, with geo-redundant backups disabled and no redundancy in case of failure
+
+The application insights svitorica-ai monitors the performance of the application and gathers diagnosis data on the production environment.
+
+On Entra ID, IE Instituto de Empresa S.L. manages identities and access. It’s integrated with the infrastructure to authenticate users and assign roles like Owner and Reader.
+The Service Principal BCSAI-DEVOPS-PROFESSORS-SP gives the deployment pipeline access to Azure resources securely.
+The group called BCSAI-DEVOPS-PROFESSORS is assigned specific roles and access levels to the infrastructure components.
+
+Both frontend and backend enforce HTTPS
 
 Below, provide a description of all the necessary components, include a description of the configuration that will be enabled for each infrastructure component.
 
