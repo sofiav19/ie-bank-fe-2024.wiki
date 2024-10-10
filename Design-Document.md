@@ -90,6 +90,12 @@ Below, provide a description of all the necessary components, include a descript
 
 ## Environments Design
 **TODO:** Describe the environments the proposed system requires: local development environment, cloud development environment, and user acceptance test environment.
+We have 3 system environments:
+The local development environment is where the developers develop their code, debug it and test it with local databases. Each developer can work from their local system, using an IDE, pushing changes to a shared respository and running Flask/Node.js locally to simulate the backend and the front end. After, they will push their changes to shared environments.
+
+The cloud development environment is also a production environment but in the cloud. It allows developers to integrate and test the code with shared resources, as this is what the production environment does. Here the azure service hosts the frontend and backend, the database PostgreSQL is hosted on the cloud. The environment variables will be NonProd. It is integrated with Github, as when local changes are pushed, these are automatically deployed to the cloud development environment.
+
+The user acceptance test environment is where the developers test if the application runs correctly, simulating a production environment to test all the features before the final public release. It is able to track errors to identify any issues the application might have.It will mimic the production service plan. The front end and back end are deployed with a production configuration, and the database follows the structure of the production one, but with test data.
 
 Describe the purpose of each environment and the components they consist of.
 
@@ -121,13 +127,6 @@ Input validity and validation:
 7. The variable created_at must be a non-null datetime object that stores the timestamp of when the account was created. It is automatically generated using the current UTC time (datetime.utcnow) and does not require user input. This field is required for all accounts and cannot be empty or null.
 8. The variable country must be a non-null string of exactly 2 characters, representing the country code of the account in accordance with the ISO 3166-1 alpha-2 standard (e.g., "US" for the United States or "GB" for the United Kingdom). It is required for every account and cannot be empty or null.
 
-
-Examples:
-- Describe engineering algorithms and business rules.
-- Describe sources of inputs (manual data entry, read files, etc.).
-- Describe the range of input validity and validation.
-- Describe any processing requirements (e.g., validity checks, sequence of operations, error handling).
-- Describe the outputs required (e.g., report formats, plotting).
 
 ## Requirements Traceability Matrix
 A Requirements Traceability Matrix (RTM) helps track the requirements and features of the software throughout the software process.
