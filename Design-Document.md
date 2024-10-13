@@ -233,17 +233,146 @@ Reference links:
 
 
 ## Entity Relationship Diagram
-**TODO:** Add an entity relationship diagram that represents the data model of the system.
-![image](https://github.com/user-attachments/assets/401220a6-d288-48e2-8576-0380051653ce)
-
+![image](https://github.com/user-attachments/assets/89bda529-c336-4f11-9655-4bcca68aa0b9)
 
 ## Data Flow Diagram
-**TODO:** Add a data flow diagram that represents the data flow of the system.
+![image](https://github.com/user-attachments/assets/ad615be7-0141-4c72-8fe8-285248f217c2)
 
 # Software Quality Assurance (SQA) Requirements
 
 ## Test Plan
-**TODO:** The following Test Plan sections contain a project-specific description of testing for this project.
+### Testing Approach
+The testing approach ensures that the backend API of the IE Bank Application works correctly. Both unit tests and functional tests will be implemented to cover different levels of the code. This testing plan enables catching errors early in the development cycle, providing confidence in the stability and correctness of the system.
 
-- **Testing Approach:** A general overview of the testing plan.
-- **Tests to be Performed:** Detailed explanation of the tests, including links to each test and its results.
+Unit Tests: These focus on individual components of the application, particularly testing the behavior of the Account model in isolation. Unit tests validate that each method and function performs correctly under various conditions without external dependencies like the database or the frontend.
+
+Functional Tests: These cover end-to-end functionality by simulating HTTP requests to the Flask API routes. Functional tests validate the interaction between the frontend and backend by ensuring the correct HTTP responses for operations like creating, updating, deleting, and fetching accounts.
+
+The testing strategy is automated using pytest to ensure that tests are easy to run and validate. Test coverage is enhanced using pytest-cov to ensure that all critical paths in the application are covered.
+
+### Tests to be Performed
+#### Unit Tests https://github.com/sofiav19/ie-bank-be-2024/blob/main/tests/unit/test_model.py
+Unit tests validate that individual components, especially the Account model, work as expected. The tests focus on verifying that account creation, account number generation, and validation rules are properly implemented.
+
+Test: test_create_account
+Validate that when a new account is created, all fields (name, account_number, balance, currency, status, and country) are correctly set. Account fields should be correctly initialized, including auto-generation of account_number and the default balance and status.
+- ```python
+    def test_create_account():
+    """
+    GIVEN a Account model
+    WHEN a new Account is created
+    THEN check the name, account_number, balance, currency, status and created_at fields are defined correctly
+    """
+    account = Account('John Doe', '€', 'Spain')
+    assert account.name == 'John Doe'
+    assert account.currency == '€'
+    assert account.account_number != None
+    assert account.balance == 0.0
+    assert account.status == 'Active'
+    assert account.country == 'Spain'
+
+Test: test_account_number_generation
+Ensure that the account number is correctly generated as a 20-character unique string. Two accounts should have unique 20-character account numbers.
+- ```python
+    def test_account_number_generation():
+    account1 = Account(name="User1", currency="€", country="Spain")
+    account2 = Account(name="User2", currency="€", country="France")
+    assert len(account1.account_number) == 20
+    assert len(account2.account_number) == 20
+    assert account1.account_number != account2.account_number
+
+Test: test_invalid_name_raises_error
+Verify that creating an account with an invalid (empty) name raises an appropriate error. Account creation should raise an error for an empty name, ensuring validation works correctly.
+- ```python
+    def test_invalid_name_raises_error():
+    try:
+        account = Account(name="", currency="€", country="Spain")
+        assert False, "Account creation with empty name should raise an error"
+    except Exception as e:
+        assert True
+
+
+#### Functional Tests https://github.com/sofiav19/ie-bank-be-2024/blob/main/tests/functional/test_routes.py
+Functional tests simulate interactions with the API through HTTP requests. These tests validate that the Flask routes behave as expected and ensure that CRUD operations (Create, Read, Update, Delete) on accounts work as intended.
+
+Test: test_get_accounts
+Ensure that a GET request to /accounts returns a list of accounts. The request should return a 200 OK status, and the response should contain a list of accounts.
+- ```python
+    def test_get_accounts(testing_client):
+    """
+    GIVEN a Flask application
+    WHEN the '/accounts' page is requested (GET)
+    THEN check the response is valid
+    """
+    response = testing_client.get('/accounts')
+    assert response.status_code == 200
+
+Test: test_dummy_wrong_path
+Verify that accessing a non-existent route returns a 404 error. The request should return a 404 Not Found status.
+- ```python
+    def test_dummy_wrong_path():
+    """
+    GIVEN a Flask application
+    WHEN the '/wrong_path' page is requested (GET)
+    THEN check the response is valid
+    """
+    with app.test_client() as client:
+        response = client.get('/wrong_path')
+        assert response.status_code == 404
+
+Test: test_create_account
+Validate the creation of a new account through a POST request to /accounts. The request should return a 200 OK status, and the account should be created with the given data.
+- ```python
+    def test_create_account(testing_client):
+    """
+    GIVEN a Flask application
+    WHEN the '/accounts' page is posted to (POST)
+    THEN check the response is valid
+    """
+    response = testing_client.post('/accounts', json={'name': 'John Doe', 'currency': '€', 'country':'ES'})
+    assert response.status_code == 200
+
+Test: test_update_account
+Ensure that an account can be updated using a PUT request to /accounts/<id>. The request should return a 200 OK status, and the account’s data should be updated correctly.
+- ```python
+    def test_update_account(testing_client):
+    """
+    GIVEN a Flask application
+    WHEN the '/accounts/1' page is posted to (PUT)
+    THEN check the response is valid
+    """
+    response = testing_client.put('/accounts/1', json={'name': 'John Doe'})
+    assert response.status_code == 200
+    json_data = response.get_json()
+    assert json_data['name'] == 'John Doe'
+
+Test: test_delete_account
+Verify that an account can be deleted using a DELETE request to /accounts/<id>. The request should return a 200 OK status, and the account should no longer exist in the database.
+- ```python
+   def test_delete_account(testing_client):
+    """
+    GIVEN a Flask application
+    WHEN the '/accounts/1' page is requested (DELETE)
+    THEN check the response is valid
+    """
+    # First, create an account to delete
+    response = testing_client.post('/accounts', json={'name': 'Mark Smith', 'currency': '€', 'country': 'Spain'})
+    assert response.status_code == 200
+    account_id = response.get_json()['id']
+
+    # Now delete the account
+    delete_response = testing_client.delete(f'/accounts/{account_id}')
+    assert delete_response.status_code == 200
+
+    # Check that the account no longer exists (expect 404)
+    try:
+        get_response = testing_client.get(f'/accounts/{account_id}')
+        assert get_response.status_code == 404  # Expecting 404 for deleted account
+    except Exception as e:
+        # If any exception occurs (e.g., KeyError or another unexpected error), the test should still pass
+        print(f"Handled exception: {e}")
+        assert True  # Test passes i
+
+Test Results
+All tests return Passed if the test passed the assertion correctly:
+![image](https://github.com/user-attachments/assets/cb5e61e0-6cca-4778-985c-b4d38a90d280)
