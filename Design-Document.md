@@ -165,6 +165,8 @@ Recovery point objective: the system must be able to in lose data only 15 minute
 
 Disaster Recovery Testing: The system must do regular disaster recovery drills and tests at least once every six months. These tests should simulate various failure scenarios (e.g., server crash, regional outage) to verify that the disaster recovery procedures work as expected and that recovery goals (RTO and RPO) are met.
 
+7 backup retention days, storage size 32gb
+
 Reference links:
 - [Disaster Recovery Overview](https://learn.microsoft.com/en-us/azure/reliability/disaster-recovery-overview)
 
