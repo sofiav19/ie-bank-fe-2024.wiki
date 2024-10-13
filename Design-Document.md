@@ -1,86 +1,85 @@
 # Introduction
-**TODO:** Provide a Product Description.
 The bank account management system for IE Bank Corp is being developed for the easy management of our customers bank accounts. 
 The system allows users to create, delete, update, display and search for accounts and it is secured and monitorized on Azure.
 
-This new upgrade from the IT team will focus on adding some new website features such as adding the country field for each bank account, ensuring better categorization and reporting, and having a home page to ensure a more smooth experience. The system will also have Unit and Functional Tests, ensure a good version control management, enable Azure Application Insights for monitoring and Deploy the User Acceptance Testing (UAT) environment 
+This new upgrade from the IT team will focus on adding some new website features such as adding the country field for each bank account, ensuring better categorization and reporting, and having a home page to ensure a more smooth experience, have Unit and Functional Tests to check the applications correct behavior, ensure a good version control management, enable Azure Application Insights for monitoring, and Deploy the User Acceptance Testing (UAT) environment 
 
-The primary objective of this project is to build a robust, scalable, and secure bank account management system that simplifies the management of customer data respecting regulations. We aim for a better performance and better experience for users and administrators.
+The primary objective of this project is to build a robust, scalable, and secure bank account management system that simplifies the management of customer data respecting regulations. This will provide a better system performance and better experience for users and administrators.
 
-This development effort also addresses existing technical debt, ensuring that the application meets modern standards for security, testing, and deployment, while enabling continuous integration and delivery pipelines to facilitate faster updates and maintenance.
-
-Guidelines:
-- Describe why the software (or upgrade) is being developed.
-- List the most important features and capabilities.
-- What is the software project intended to accomplish (objectives)?
-  
-This section should also summarize the decision to develop software of a particular type. For some software types, certain sections are not applicable.
+This development effort also addresses existing technical debt, ensuring that the application meets security, testing, and deployment requirements while enabling developers to update and maintain the system easily. For this we will be using a Git feature branch workflow strategy and a deployment to both a development environment and to a User Acceptance Testing environment to ensure a consistent development strategy that will enable organized updates and deployment.  
 
 # Assumptions and Constraints
 
 ## Assumptions
-**TODO:** Provide a list of assumptions that are made in the design of the software.
+Assumptions that are made in the design of the software:
 - The current version of the bank account management system is operational and accessible for development and testing.
-- Azure services are provisioned or can be easily set up to monitor the application.
-- The development team will have access to GitHub and are familiar with using GitHub flow as the branch-based workflow strategy.
-- There will be a testing framework in place to develop unit tests and functional tests for the backend API code.
+- There will be a testing framework in place to develop unit tests and functional tests for the backend API code
+- The development team will have access to GitHub and are familiar with using GitHub flow as the branch-based workflow strategy, meaning that development work will happen on branches, and pull requests will be used to merge changes into main for UAT deployment.
+- The backend (Flask API) and frontend (Vue.js app) are deployed separately, each with their own deployment pipelines. Both are built and deployed through GitHub Actions using workflows for each.
+- The development team will have access to Azure services provisioned for development, UAT testing and Production.
+- The backend (Flask API) and frontend (Vue.js app) are deployed separately, each with their own deployment pipelines. Both are built and deployed through GitHub Actions using workflows for each.
 
 Assumptions are statements about future situations, beyond the control of the project, whose outcome influences the success of a project. Identify basic assumptions upon which the specific software requirements depend, such that if the assumptions change, the requirements also change.
 
-Examples of assumptions:
-- Availability of a hardware/software platform
-- Developments in technology
-- Availability of personnel
-- Availability of specific equipment
-
-
 ## Constraints
-**TODO:** Provide a list of constraints that are imposed on the design of the software.
--  The timeline for deploying the new functionality, completing tests, and addressing technical debt is tight, with a specific deadline for releasing the application into UAT.
-- The backend is coded in python using flask, this might limit the development of better f eatures from other programming languages and frameworks.
-Impact: The choice of tools and frameworks for building features and ensuring compatibility is limited to Python and Flask, potentially ruling out other technologies that might otherwise offer more optimal solutions.
+Constraints that are imposed on the design of the software:
 - The current system's architecture is poorly documented, which may slow down development and testing due to limited knowledge transfer from the previous developer.
+-  The timeline for deploying the new functionality, completing tests, and addressing technical debt is tight, with a specific deadline for releasing the application into UAT.
+- The backend is coded in python using flask, which might limit the development of better features from other programming languages and frameworks.
 - The project must follow the organization’s standard tools and workflows, including GitHub Flow for version control, PostgreSQL for the database, and Azure for cloud hosting and monitoring
--The system must comply with internal IE Bank Corp policies on data management, security, and auditing. Additionally, it must follow external regulations such as GDPR, CCPA, and local banking laws. Which limits how data can be treated. 
+- The system must comply with internal IE Bank Corp policies such as dev, uat, production.
+- The project relies on Azure Web Apps, which could be subject to limitations like quotas.
 
-Constraints are conditions outside the control of the project that limit the design alternatives. These may include:
-- Standards (including hardware and software) imposed on the solution
-- Schedule
-- Budget
-- Preferred Software Programming Language(s)
-- Required Development Tools
-- Handling of Security Requirements (if any)
-- Potential Risks
-- Policy and Regulation
 
 # General System Description
 
 ## System Context
-**TODO:** Describe the functions of each component and identify the respective interfaces (frontend, backend, database).
-Backend: he backend is responsible for handling business logic, including the addition of the "country" field to account data. It processes API requests from the frontend, manages bank account operations, and interacts with the database. The backend also logs events and system behaviors for monitoring and debugging.
-Interface: Exposes RESTful endpoints that are consumed by the frontend. It also interacts with the database for storing and retrieving bank account data.
+The system consists of three primary components: the Frontend, the Backend, and the Database.
+
+The frontend is built using Vue.js and provides the user interface for interacting with the backend. It is responsible for displaying account data, managing user interactions, and handling account operations. The frontend communicates with the backend through RESTful APIs sending GET, POST, PUT, and DELETE requests to the backend endpoints who responds with data in JSON format, which the frontend processes and displays to the user. 
+The frontend adapts to environment-specific configurations (development, UAT, or production).
+
+Components:
+- Vue.js: Provides the framework for building a dynamic and interactive UI. Node.js v18.17 and npm 9.6.7: Provide the runtime environment and package management for the Vue.js app.
+- Configuration and Deployment Management: The Vue.js frontend is configured dynamically based on environment variables defined in .env files, specifying API URLs, modes, and other settings for each environment (development, UAT, or production). The build, test, and deployment processes are automated using GitHub Actions, which deploy the frontend to Azure Web Apps based on branch pushes and pull requests. Sensitive data (such as Azure credentials) is securely managed via GitHub Secrets.
+
+The backend, built with Python and Flask, is responsible for handling the business logic of the IE Bank application, including account management (creation, deletion, updates, and retrieval). It acts as the skeleton of the website, handling API requests from the frontend and communicating with the  PostgreSQL database (or SQLite for local development) to store and retrieve account data. The backend also logs system events and behaviors for monitoring and debugging.
+
+Components:
+- The flask application uses Flask 2.2.2 to provide the web framework to handle HTTP requests, Flask-CORS 3.0.10 to enables Cross-Origin Resource Sharing for API requests from the frontend and Flask-SQLAlchemy 2.5.1 to handle ORM (Object-Relational Mapping) to interact with the database. 
+- The database management for storing and retrieving information about bank accounts uses SQLite 3.43.0 for Local development and PostgreSQL for handling live production data, using credentials and environment variables for secure access.
+- Configuration and Deployment Management: The backend dynamically configures settings based on the environment it is running in (local, development, UAT, GitHub CI, or production). The build, test, and deployment processes are fully automated using GitHub Actions. The deployment to Azure Web Apps is triggered by branch pushes and pull requests, with sensitive information like Azure credentials and database credentials stored securely in GitHub Secrets.
+
+
+The System Database provides the storage for the application data, storing information of the users account(id, name, account_number, balance, currency, status, created_at, country). The data is stored in a relational format, ensuring consistency and durability. 
+
+- PostgreSQL is used as the primary database in the cloud environment (Development, UAT and production)
+- SQLite is used for local development. 
+
+The database handles storing and retrieving user account information, as well as executing SQL queries (Create, Get, Update and Delete) generated by the backend.
 
 ## Infrastructure Architecture Design
-**TODO:** Draw a diagram that depicts the infrastructure architecture design of the system for each environment.
 ![image](https://github.com/user-attachments/assets/28c812da-a8a7-482f-b661-a4ced032ca6c)
 
-We have 3 github repositories, one for the front-end 'ie-bank-fe-2024', one for the back-end 'ie-bank-be-2024', and one for the infrastructure on Azure 'ie-bank-infra-2024, all 3 are integrated with azure via github as secrets (AZURE_CREDENTIALS) to allow authentication and deployement.
+Key Components:
+- The system uses 3 github repositories:  one for the front-end 'ie-bank-fe-2024', one for the back-end 'ie-bank-be-2024', and one for the infrastructure 'ie-bank-infra-2024.
 
-Inside the azure subcription, we have 3 resource groups: BCSAI2024-DEVOPS-STUDENTS-A-DEV which contains development resources, BCSAI2024-DEVOPS-STUDENTS-A-UAT which contains UAT resources and BCSAI2024-DEVOPS-STUDENTS-A-PROD which contains production resources. 
+- Inside the azure subcription, we have 3 resource groups: BCSAI2024-DEVOPS-STUDENTS-A-DEV which contains development resources, BCSAI2024-DEVOPS-STUDENTS-A-UAT which contains UAT resources and BCSAI2024-DEVOPS-STUDENTS-A-PROD which contains production resources. 
 
-In the azure app service plan we have both app services for the front end and back end to host our website on the 3 environments (dev, uat and prod). We will be using a Basic Plan B1 for both development and production. On the backend, the file that contains the flask app is denoted with the variable FLASK_APP, FLASK_DEBUG controls if debugging is enabled or not, and DBHOST, DBNAME, DBPASS, and DBUSER poinst to the database connection details.
+- In the azure app service plan we have both app services for the front end and back end to host our website on the 3 environments (dev, uat and prod). We will be using a Basic Plan B1 for both development and production. 
 
-The postgreSQL Server is the PostgreSQL server that manages the Postgre Database to store the data for the application. On development, svitroica-dbsrv-dev is the server name and svitorica-db-dev the name of the database. On UAT, svitroica-dbsrv-uat is the server name and svitorica-db-uat the name of the database. On Production,svitroica-dbsrv is the server name and svitorica-db the name of the database. The SKU is Standard_B1ms, it has 32GB of storage and basic backup, up to 7 days of retention, with geo-redundant backups disabled and no redundancy in case of failure
+- The postgreSQL Server (svitorica-dbsrv-dev, svitorica-dbsrv-aut, svitorica-dbsrv): manages the Postgre Database to store the data for the application (svitorica-db-dev, svitorica-db-aut , svitorica-db). The SKU is Standard_B1ms, it has 32GB of storage and basic backup, up to 7 days of retention, with geo-redundant backups disabled and no redundancy in case of failure.
 
-The application insights svitorica-ai monitors the performance of the application and gathers diagnosis data on the production environment.
+- The application insights svitorica-ai monitors the performance of the application and gathers diagnosis data on the production environment.
 
-On Entra ID, IE Instituto de Empresa S.L. manages identities and access. It’s integrated with the infrastructure to authenticate users and assign roles like Owner and Reader.
-The Service Principal BCSAI-DEVOPS-PROFESSORS-SP gives the deployment pipeline access to Azure resources securely.
-The group called BCSAI-DEVOPS-PROFESSORS is assigned specific roles and access levels to the infrastructure components.
+- On Entra ID, IE Instituto de Empresa S.L. manages identities and access. It’s integrated with the infrastructure to authenticate users and assign roles like Owner and Reader. The Service Principal BCSAI-DEVOPS-PROFESSORS-SP gives the deployment pipeline access to Azure resources securely. The group called BCSAI-DEVOPS-PROFESSORS is assigned specific roles and access levels to the infrastructure components.
 
-Both frontend and backend enforce HTTPS
-
-Below, provide a description of all the necessary components, include a description of the configuration that will be enabled for each infrastructure component.
+Configuration and Management:
+- GitHub Secrets: GitHub repositories for the frontend, backend, and infrastructure contain Azure credentials in their secrets to facilitate deployment.
+These secrets are used by GitHub Actions to authenticate and deploy the applications and infrastructure components to Azure.
+- App Service: Each environment has two App Services (frontend and backend) that host the web applications. The configuration for each App Service is managed through environment-specific settings, which include API URLs, database credentials, and other critical configurations. The App Service is hosted within an App Service Plan, which manages the compute resources required for running the applications.
+- PostgreSQL Flexible Server:Each environment includes a separate PostgreSQL server instance for database operations, with individual databases for the development, UAT, and production environments. The connection settings, such as DBHOST, DBUSER, DBPASS, and DBNAME, are configured in GitHub Secrets Variables and passed to the applications during deployment. For the backend, the file that contains the flask app is denoted with the variable FLASK_APP, FLASK_DEBUG controls if debugging is enabled or not.
+- Application Insights (Production Only): For the production environment, Application Insights is enabled to provide monitoring and telemetry capabilities, allowing the operations team to track performance and detect issues in real-time.
 
 ### Reference Links:
 - [Basic web application](https://learn.microsoft.com/en-us/azure/architecture/web-apps/app-service/architectures/basic-web-app)
@@ -89,18 +88,20 @@ Below, provide a description of all the necessary components, include a descript
 - [Azure Database for PostgreSQL Overview](https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/service-overview)
 
 ## Environments Design
-**TODO:** Describe the environments the proposed system requires: local development environment, cloud development environment, and user acceptance test environment.
-We have 3 system environments:
-The local development environment is where the developers develop their code, debug it and test it with local databases. Each developer can work from their local system, using an IDE, pushing changes to a shared respository and running Flask/Node.js locally to simulate the backend and the front end. After, they will push their changes to shared environments.
+The **local development** environment is where the developers develop their code, debug it and test it using local databases. Each developer can work from their local system, using an IDE, pushing changes to a shared respository and running Flask/Node.js locally to simulate the backend and the front end on their Localhost URLs. An instance of the SQLite database will run on their local machines. After, they will push their changes to shared environments.
 
-The cloud development environment is also a production environment but in the cloud. It allows developers to integrate and test the code with shared resources, as this is what the production environment does. Here the azure service hosts the frontend and backend, the database PostgreSQL is hosted on the cloud. The environment variables will be NonProd. It is integrated with Github, as when local changes are pushed, these are automatically deployed to the cloud development environment.
+The **cloud development** environment is a shared testing environment that mimics the production setup but is used for ongoing development and integration testing. This environment allows developers to integrate their code with shared cloud resources. Here the azure app service hosts the frontend and backend, and PostgreSQL is used as the cloud-hosted database. Environment variables are configured as NonProd, reflecting the development state. This environment allows developers to test how their code behaves in a cloud-based setup with real-world infrastructure components. Changes are deployed using GitHub Actions, triggered whenever developers push to the development branch. GitHub Secrets securely store credentials and sensitive information, such as database and Azure credentials.
 
-The user acceptance test environment is where the developers test if the application runs correctly, simulating a production environment to test all the features before the final public release. It is able to track errors to identify any issues the application might have.It will mimic the production service plan. The front end and back end are deployed with a production configuration, and the database follows the structure of the production one, but with test data.
+The **user acceptance test** environment is where the developers test if the application runs correctly, simulating a production environment to test all the features before the final public release. The front end and back end are deployed with a production configuration both using the Azure App Service, and the database is also deployed in the cloud following the structure of the production one, but with test data. Deployments to UAT are triggered by pull requests to the main branch and are automated using GitHub Actions. Application Insights can be configured to monitor performance, errors, and logs, providing feedback on system behavior under realistic user scenarios. 
 
-Describe the purpose of each environment and the components they consist of.
 
-# Release Strategy
-**TODO:** Describe how you have designed your release strategy. Include a description of the elements you need in order to deploy your code and infrastructure to each of the environments you have defined.
+## Release Strategy
+In the **local development** environment developers will develop features on a separate branch to ensure the correct functionality of the application. They will test the app locally, running both the backend and frontend on their local machines. The application can be accessed via their local URLs (e.g., localhost). Once the local tests pass, developers will push the changes to the shared repository's development branch for further testing in the cloud.
+
+In the **cloud development** environment developers work on their local machines, make code changes, and test them in a shared cloud development environment. When developers push changes to the development branch, GitHub Actions automatically deploy the code to the development environment in the cloud using Github Secrets and Variables with the Azure credentials(clientId, clientSecret, subscriptionId, tenantId), Github Secret database Variables (DBPASS, DBUSER) and Environment Variables (DBHOST, DBNAME, ENV, FLASK_APP, FLASK_DEBUG). Initial tests (like unit tests, integration tests, or development-specific tests) are run here to catch issues early in a cloud-like setup.
+
+The **UAT (User Acceptance Testing)** environment receives the code that has passed tests in the development environment. A pull request to the main branch triggers deployment to the UAT environment through GitHub Actions using Github secret Azure credentials (clientId, clientSecret, subscriptionId, tenantId), Github Secret database Variables (DBPASS, DBUSER) and Environment Variables (DBHOST, DBNAME, ENV, FLASK_APP, FLASK_DEBUG). The system is tested under real-world conditions, with test data in the database and configurations set for UAT. This stage ensures that the application works as expected before going live. This environment is deployed when the cloud development environment has already been succesfully deployed. 
+
 
 # Functional Requirements
 **TODO:** Describe 20 functional requirements. These should describe high-level business functions performed by the system. Each requirement should be uniquely numbered and identified for traceability.
