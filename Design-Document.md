@@ -191,16 +191,51 @@ Reference links:
 ## Use Case and Sequential Model
 **TODO:** Add at least 3 use case and sequence diagram/s and explain each use case.
 
-### Example Use Case: Register User
-| Use Case Name  | Register User |
+### Create Account
+| Use Case Name  | Create Account |
 | -------------- | ------------- |
-| **Summary**    | A new user must register to get personalized or restricted information. |
-| **Basic Flow** | 1. User indicates they want to register. 2. System requests a username and password. 3. User enters the information. 4. System checks for duplicates. 5. System requests additional info (name, address, etc.). 6. System registers user. |
-| **Alternative Flows** | If username duplicates, go back to step 2. |
-| **Postconditions** | The user can now access the system. |
+| **Summary**    | A user creates a new account. |
+| **Basic Flow** | 1. User clicks on create account 2. System requests an account name, currency and account country. 3. User enters the information. 4. System checks for the variables to comply with the string format. 5. The system creates the account with the provided details and generates an account number. 6. The account is saved in the database. 7. The system returns the account details, including account number and balance. 8. System registers user. |
+| **Alternative Flows** | If any required details are missing, the system will display an error message, and the user will need to re-enter the information as in step 2 |
+|**Extension Points** | None. |
+| **Preconditions** | The system is operational and connected to the database. 
+| **Postconditions** | TA new account is created and stored in the database. The account details (ID, name, account number, balance, status) are returned. |
+| **Business Rules** | - The account must be associated with a valid currency. - The country must be a valid entry, as determined by system validation. |
+| **API Endpoint** | POST /accounts |
+![image](https://github.com/user-attachments/assets/a4bdc87a-ff82-4d9f-8ca4-855d37ee26ff)
+
+## Delete Account
+| Use Case Name  | Create Account |
+| -------------- | ------------- |
+| **Summary**    | The user requests to delete an existing bank account. |
+| **Basic Flow** | 1. The user indicates they want to delete an account. 2. The system requests the account ID.  3.The user provides the account ID. 4. The system locates the account and deletes it from the database. 5. The system confirms deletion of the account.|
+| **Alternative Flows** | If the account ID is invalid or does not exist, the system will display an error message, and the user will need to re-enter the correct account ID. |
+|**Extension Points** | None. |
+| **Preconditions** | The account must exist in the system, and the system must be operational. |
+| **Postconditions** | The account is permanently removed from the database. The system returns the deleted account details as confirmation.  |
+| **Business Rules** | - The account must exist before deletion. - Only valid accounts can be deleted|
+| **API Endpoint** | DELETE /accounts/<id> |
+![image](https://github.com/user-attachments/assets/dd740ce0-a7ba-4429-8010-7c2c92d0963a)
+
+
+## Update Account
+| Use Case Name  | Update Account |
+| -------------- | ------------- |
+| **Summary**    | The user requests to update an existing bank account by modifying its name. |
+| **Basic Flow** | 1. The user indicates they want to update an account. 2. The system requests the account ID and new account detail (name).  3. The user provides the new details.   4. The system validates the new details.   5. The system updates the account with the new information in the database.  t. 6.The system returns the updated account details, including ID, name, account number, and balance. ||
+| **Alternative Flows** | If any required fields (e.g., name) are missing or are incorrect, the system displays an error message, and the user will need to re-enter the correct information. |
+|**Extension Points** | None. |
+| **Preconditions** | The account must exist in the system, and the system must be connected to the database.|
+| **Postconditions** | The account details are updated in the database, and the updated information is returned to the user. |
+| **Business Rules** | - The account must exist before it can be updated. - The new account details must be valid |
+| **API Endpoint** | PUT /accounts/<id>|
+![image](https://github.com/user-attachments/assets/97f6d1b3-e09e-4b41-a31c-309c14c52e11)
+
 
 ## Entity Relationship Diagram
 **TODO:** Add an entity relationship diagram that represents the data model of the system.
+![image](https://github.com/user-attachments/assets/401220a6-d288-48e2-8576-0380051653ce)
+
 
 ## Data Flow Diagram
 **TODO:** Add a data flow diagram that represents the data flow of the system.
