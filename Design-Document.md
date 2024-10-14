@@ -36,6 +36,7 @@ Components:
 - Vue.js: Provides the framework for building a dynamic and interactive UI. Node.js v18.17 and npm 9.6.7: Provide the runtime environment and package management for the Vue.js app.
 - Configuration and Deployment Management: The Vue.js frontend is configured dynamically based on environment variables defined in .env files, specifying API URLs, modes, and other settings for each environment (development, UAT, or production). The build, test, and deployment processes are automated using GitHub Actions, which deploy the frontend to Azure Web Apps based on branch pushes and pull requests. Sensitive data (such as Azure credentials) is securely managed via GitHub Secrets.
 
+
 The backend, built with Python and Flask, is responsible for handling the business logic of the IE Bank application, including account management (creation, deletion, updates, and retrieval). It acts as the skeleton of the website, handling API requests from the frontend and communicating with the  PostgreSQL database (or SQLite for local development) to store and retrieve account data. The backend also logs system events and behaviors for monitoring and debugging.
 
 Components:
