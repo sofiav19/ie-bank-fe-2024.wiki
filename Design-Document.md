@@ -4,7 +4,7 @@ The system allows users to create, delete, update, display and search for accoun
 
 This new upgrade from the IT team will focus on adding some new website features such as adding the country field for each bank account, ensuring better categorization and reporting, and having a home page to ensure a more smooth experience, have Unit and Functional Tests to check the applications correct behavior, ensure a good version control management, enable Azure Application Insights for monitoring, and Deploy the User Acceptance Testing (UAT) environment 
 
-The primary objective of this project is to build a robust, scalable, and secure bank account management system that simplifies the management of customer data respecting regulations. This will provide a better system performance and better experience for users and administrators.
+This project aims to build a complete and scalable bank account managemenet system to simplify the. This will provide a better system performance and better experience for users and administrators.
 
 This development effort also addresses existing technical debt, ensuring that the application meets security, testing, and deployment requirements while enabling developers to update and maintain the system easily. For this we will be using a Git feature branch workflow strategy and a deployment to both a development environment and to a User Acceptance Testing environment to ensure a consistent development strategy that will enable organized updates and deployment.  
 
@@ -147,87 +147,104 @@ FR-011: Creation Timestamp
 The variable created_at must be a non-null datetime object, representing the timestamp of account creation. It is generated using the current UTC time and cannot be null or empty.
 
 FR-012: Country Code Validation
-The variable country must be a non-null string of less than 32 characters, adhering to the ISO 3166-1 alpha-2 standard (e.g., "Spain", "Italy"). This field is required for every account.
+The variable country must be a non-null string of less than 32 characters (e.g., "Spain", "Italy"). The system must capitalize the first letter and leave the others lowercase. This field is required for every account.
+
+FR-013: Unit Testing
+The user must be able to locally access test mode on the ghci environment and run the unit tests. The system must check that the account is being correctly created.
+
+FR-014: Functional Testing
+The user must be able to locally access test mode on the ghci environment and run the functional tests. The system must check that the all the account actions are performed correctly.
+
+#### Frontend and Backend Interaction:
+FR-015: FE and BE Interaction
+The frontend must interact with the backend through RESTful API requests. The frontend will send data (e.g., for account creation, updates, and deletions) via HTTP requests to the backend endpoints, and the backend must respond with the appropriate HTTP status codes and data in JSON format. The frontend should display the data returned from the backend and the backend must log errors and system events for debugging purposes.
 
 #### Frontend Functional Requirements:
-FR-013: Display Accounts Table
+FR-016: Display Accounts Table
 The account details (such as balance, status, and account number) must be displayed as a table in the user interface (code in AppAccounts.vue).
 
-FR-014: Account Actions
+FR-017: Account Actions
 The user should be able to create, delete and update accounts being prompted some forms and by clicking on the buttons. After submission, they should see the updated accounts table.
 
-FR-015: Frontend Input Validation
+FR-018: Frontend Input Validation
 The frontend should validate user input, ensuring required fields like name and country are filled in before submitting and provide error messages or confirmations (e.g., "Account created" or "Error occurred") after account operations (create, update, delete).
 
-FR-016: Homepage and Navigation
+FR-019: Homepage and Navigation
 When the user enters the domain, they should see the homepage and be able to navigate to the accounts page via a button (code in Homepage.vue).
 
-Infrastructure
+#### System Deployment
+FR-020: Multi-Environment Deployment
+The system must work on the different environments: it should work on local development environment: on local URLs, and on cloud development and uat environments via  via development and uat domain URLs. The system must read environment-specific configuration variables (e.g., API URLs, database credentials, and debug settings) from a .env file, ensuring that the correct environment-specific variables (e.g., development or UAT) are applied during deployment. Also, it should use Github Action Worflow for deployment. 
 
 ## Requirements Traceability Matrix
 A Requirements Traceability Matrix (RTM) helps track the requirements and features of the software throughout the software process.
+| Requirement ID | Description                                                                                                                       | Status  | Remarks |
+|----------------|-----------------------------------------------------------------------------------------------------------------------------------|---------|---------|
+| FR-001         | In the /accounts (POST) route, the system creates a new account using the provided name, currency, and country.                    | Passed  |         |
+| FR-002         | The /accounts (GET) route fetches all accounts, while /accounts/<int:id> (GET) retrieves a specific account by its ID.             | Passed  |         |
+| FR-003         | In the /accounts/<int:id> (PUT) route, the system allows updating the name of an account based on its ID.                          | Passed  |         |
+| FR-004         | The /accounts/<int:id> (DELETE) route handles deleting an account by its ID.                                                       | Passed  |         |
+| FR-005         | The variable id must be an integer and is the primary key of the Account table, ensuring it is unique and auto-generated.           | Passed  |         |
+| FR-006         | The variable name must be a non-null string, up to 32 characters, and required for every account.                                   | Passed  |         |
+| FR-007         | The variable account_number must be a non-null string, 20 characters long, and generated randomly. It must be unique.              | Passed  |         |
+| FR-008         | The variable balance must be a floating-point number and non-negative. It defaults to 0.0 and cannot be null.                      | Passed  |         |
+| FR-009         | The variable currency must be a non-null string, exactly one character long. It defaults to the euro symbol (€).                    | Passed  |         |
+| FR-010         | The variable status must be a non-null string, at most 10 characters long, defaulting to "Active".                                  | Passed  |         |
+| FR-011         | The variable created_at must be a non-null datetime object, representing the timestamp of account creation.                         | Passed  |         |
+| FR-012         | The variable country must be a non-null string of less than 32 characters. The system must capitalize the first letter.             | Passed  |         |
+| FR-013         | The user must be able to locally access test mode on the ghci environment and run the unit tests.                                   | Passed  |         |
+| FR-014         | The user must be able to locally access test mode on the ghci environment and run functional tests to verify all account actions.   | Passed  |         |
+| FR-015         | The frontend must interact with the backend via RESTful API requests, and display data returned from the backend.                   | Passed  |         |
+| FR-016         | The account details must be displayed as a table in the UI (AppAccounts.vue).                                                      | Passed  |         |
+| FR-017         | The user should be able to create, delete, and update accounts through forms and buttons on the frontend.                           | Passed  |         |
+| FR-018         | The frontend should validate user input, ensuring required fields are filled in and provide error messages or confirmations.        | Passed  |         |
+| FR-019         | The user should see the homepage and navigate to the accounts page via a button (Homepage.vue).                                     | Passed  |         |
+| FR-020         | The system must work in local, development, and UAT environments, applying environment-specific configurations during deployment.   | Passed  |         |
 
 # Non-Functional Requirements
 
 ## Security
-**TODO:** Describe 5 non-functional requirements for application system security controls applied for each environment.
-- Azure App Service which is the one deploying the development and UAT environments secures our app with https.
-- The database is protected with a username and a password passed to each environment via Azure Variables Secrets.
-- The connection to the resources is secured using azure credentials as github secrets.
-- We are using a Role-Based Access Control (RBAC) to manage who has access to Azure resources and what actions they can perform, whitch is crucial for maintaining the security of the system.
-- Application Insights is enabled for logging and monitoring application behavior in both development and UAT environments. This allows the team to detect any security incidents or unusual behavior, ensuring prompt identification and resolution of potential vulnerabilities.
+- When the app is deployed to Azure App Service for the development and UAT environments, our app gets secured with https.
+- The Postgres database is protected with a username and a password passed to each environment via Azure Variables Secrets.
+- The connection to the resources for deployment is secured using azure credentials as github secrets.
+- We are using a Role-Based Access Control (RBAC) to manage who has access to Azure resources and what actions they can perform, which is crucial for maintaining the security of the system.
+- Application Insights will be enabled for logging and monitoring application behavior in both development and UAT environments. This will allow the team to detect any security incidents or unusual behavior, ensuring prompt identification and resolution of potential vulnerabilities.
 
 Reference links:
 - [Azure App Service Security](https://learn.microsoft.com/en-us/azure/app-service/overview-security)
 
 ## Availability and Reliability
-**TODO:** Describe 5 non-functional requirements for system availability and reliability.
-- System Uptime: the system ensures an uptime of 99.9% or higher in the production environment, ensuring the application is available to users for most of the time. This ensures customer trust and operational efficiency.
-
-- Automatic Failover and Redundancy: The system must have an automatic failover mechanism in place, ensuring that if one service or server instance fails, another instance immediately takes over without affecting the availability of the system. Redundancy must be implemented for critical services such as databases and web services. This will be ensured by azure availability zones
-
-- Scalable Infrastructure: The system must be able to scale up or down automatically based on the load. This ensures high availability under varying loads without manual intervention so preventing downtime due to resource exhaustion. With our basic plan, we can scale to up to 3 instances.
-
-- As we maintain separate environments for development and UAT (user acceptance testing), your app's reliability is enhanced. This ensures that changes are rigorously tested in environments that closely resemble production before being deployed to production, reducing the risk of breaking changes.
-
+- The system must ensure an uptime of 99.9% or higher in the production environment, ensuring the application is available to users for most of the time. This ensures customer trust and operational efficiency.
+- The system must have an automatic failover mechanism in place, ensuring that if one service or server instance fails, another instance immediately takes over without affecting the availability of the system. Redundancy must be implemented for critical services such as databases and web services. This will be ensured by azure availability zones.
+- The system must be able to scale up or down automatically based on the load. This ensures high availability under varying loads without manual intervention so preventing downtime due to resource exhaustion. With our basic plan, we can scale to up to 3 instances.
+- By maintaining separate environments for development and UAT, we ensure reliability by ensurnig that changes are tested in environments that closely resemble production before being deployed to production, reducing the risk of breaking changes.
 - The use of automated unit tests and functional tests in our CI/CD pipeline improves reliability by catching potential bugs early in the development process. 
 
 Reference: [Azure Auto-Scaling](https://learn.microsoft.com/en-us/azure/monitor/autoscale/autoscale-get-started)
-
-Reference links:
-- [Azure Reliability Overview](https://learn.microsoft.com/en-us/azure/reliability/overview)
+Reference links: [Azure Reliability Overview](https://learn.microsoft.com/en-us/azure/reliability/overview)
 
 ## Recoverability
-**TODO:** Describe 5 non-functional requirements for system recoverability.
-Regular Backup and Recovery Plan: The system performs regular backups of critical data (e.g., daily backups for databases) and ensure a recovery plan is in place. Data recovery should be possible within a maximum of 15 minutes to restore functionality in the event of data loss or system failure. Regular backups ensure that data loss is minimal and that the system can be restored quickly in the event of a failure or disaster. Our system counts with a 7 day backup retention.
-
-By using GitHub Actions for CI/CD, the app can automatically redeploy the latest stable version in case of a failure or accidental removal. This ensures that the application code can be restored from the latest stable build.
-
-Azure App Service offers built-in recovery features like automatic restarts, instance restarts, and failover to ensure the app continues running smoothly if there's a service disruption. Recovery time objective: the system must be able to be able to recover from a disaster in 1 hour. Recovery point objective: the system must be able to in lose data only 15 minutes within the last backup.
-
-Disaster Recovery Testing: The system will do regular disaster recovery drills and tests at least once every six months. These tests should simulate various failure scenarios (e.g., server crash, regional outage) to verify that the disaster recovery procedures work as expected and that recovery goals (RTO and RPO) are met.
-
-The use of distinct environments (development, UAT) ensures that issues in the development environment don’t affect the UAT environment. This isolation adds a layer of protection, allowing for quick rollback or recovery in case of deployment issues in either environment.
+- With the Azure subscription, the system regularly backs up important data and makes sure a recovery plan is in place. The system retains backups for seven days.
+- With Github Actions, the app can be redeployed from the most recent version in case of failure.
+- The azure subscription also provides tools to recover in case of failure, restart intances and automatic restarts so the app can continue working.The system must be able to recover from a disaster in an hour, according to the recovery time objective. Recovery point goal: within 15 minutes of the last backup, the system must be able to lose data.
+- At least once every six months, the system will run tests and disaster recovery simulations (such as a server crash or a regional outage) to ensure that the disaster recovery procedures function as intended and that recovery objectives (RTO and RPO) are fulfilled.
+- As the system is organized in separate environments for development and UAT, problems on one of them wont affect the other which provides a faster recovery.
 
 Reference links:
 - [Disaster Recovery Overview](https://learn.microsoft.com/en-us/azure/reliability/disaster-recovery-overview)
 
 ## Business Continuity
-**TODO:** Describe 5 non-functional requirements for business continuity.
-- Division of responsibility: by moving the deployment of the app to azure, some responsabilities are transfered to Microsoft. they are responsible for the physical network, hots and datacenter, as well as for the OS.
+- By using Azure to deploy the app, some responsabilities are transfered to Microsoft. They are responsible for the physical network, hosts, datacenters, and the Operating System.
+- Azure encourages automated processes for failover and recovery, ensuring that services like Azure App Service or PostgreSQL databases can recover with minimal human intervention in case of a failure.
+- Azure’s business continuity management conducts a business impact analysis (BIA) that evaluates how critical each service is and its dependencies to define recovery priorities.
+- The system will have to define what parts of the app are most critical and ensure that those components have higher priority for recovery and testing. Additionally, identifying dependencies (like external APIs, services, or other cloud resources) is important to ensure they are part of your recovery plan.
+- Azure maps the dependencies it requires to operate no matter how critical, and is mapped to runtime, needed for recovery only, or both. If there are storage dependencies, another data is mapped that defines what's stored, and if it requires point-in-time snapshots, for example.
 
-Azure encourages automated processes for failover and recovery, ensuring that services like Azure App Service or PostgreSQL databases can recover with minimal human intervention in case of a failure.
-
-Testing of services: Microsoft and Azure do extensive testing for both disaster recovery and for availability zone readiness. Services are self-tested in a production or pre-production environment to demonstrate independent recoverability for services that aren't dependent on major platform failovers.
-
-Azure’s business continuity management includes conducting a business impact analysis (BIA) that evaluates the criticality of each service and its dependencies to define recovery priorities.
-Application to Your App: You would need to evaluate which parts of your app are most critical (e.g., database access for account information), and ensure that those components have higher priority for recovery and testing. Additionally, identifying dependencies (like external APIs, services, or other cloud resources) is important to ensure they are part of your recovery plan.
 Reference links:
 - [Business Continuity Management Program](https://learn.microsoft.com/en-us/azure/reliability/business-continuity-management-program)
 
 ## Cost Management
-**TODO:** Describe 5 non-functional requirements for cost management.
-- Implement continuous monitoring of resource usage and costs across all environments (development, UAT, and production). Cost Management tools like Azure Cost Management should be configured to provide alerts when costs exceed predefined thresholds, ensuring prompt action on any unexpected expenses.
+- Azure Management Tools allows to implement continuous monitoring of resource usage and costs across all environments (development, UAT, and production) and can provide alerts when costs exceeds the predefined thresholds, ensuring prompt action on any unexpected expenses.
 - Ensure resources are right-sized based on their usage, reducing waste by eliminating unused or underutilized resources. Policies should be in place to automatically or manually deallocate stopped virtual machines (VMs) and remove unused resources to avoid unnecessary expenses.
 - Create and manage cloud budgets based on project timelines and expected workloads. Use forecasting models to predict future costs and align spending with organizational goals. Azure Cost Management tools can provide insights and recommendations to adjust resources and reduce spending over time.
 - On a regular basis, review and apply Cost Management discipline best practices to guide analysis and improvements across the enterprise.
@@ -237,16 +254,11 @@ Reference links:
 - [Manage Cloud Costs](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/get-started/manage-costs)
 
 ## System Maintenance and Support
-**TODO:** Describe 5 non-functional requirements for system maintenance and support.
-The system must implement continuous monitoring of its performance, availability, and errors. By integrating Azure Monitor and Application Insights, you can track the health of both the frontend and backend of your app. Metrics such as response times, error rates, and resource utilization should be captured and stored for future analysis and troubleshooting.
-
-Azure monitor alerts can proactively respond to critical events, without the need for an individual or team to notice the issue. The response could be a text or email to an administrator, or an automated process that attempts to correct an error condition.
-
-The system must maintain detailed logs of all transactions and user activities for auditing purposes. All API requests to the backend (account creation, deletion, updates) and their responses should be logged, ensuring that any anomalies can be traced back to their source.
-
-The system must have defined maintenance windows for planned updates and downtime. Regular updates (e.g., patching the operating system or updating app dependencies) should be scheduled during off-peak hours to minimize disruption
-
-The system must support automatic backups and a disaster recovery plan. Database backups should be automated at regular intervals (e.g., daily for production, weekly for development), and the system should be able to restore to a previous state in case of failure.
+- The system must implement continuous monitoring of its performance, availability, and errors. By integrating Azure Monitor and Application Insights, you can track the health of both the frontend and backend of your app. Metrics such as response times, error rates, and resource utilization should be captured and stored for future analysis and troubleshooting.
+- Azure monitor alerts can proactively respond to critical events, without the need for an individual or team to notice the issue. The response could be a text or email to an administrator, or an automated process that attempts to correct an error condition.
+- The system must maintain detailed logs of all transactions and user activities for auditing purposes. All API requests to the backend (account creation, deletion, updates) and their responses should be logged, ensuring that any anomalies can be traced back to their source.
+- The system must have defined maintenance windows for planned updates and downtime. Regular updates (e.g., patching the operating system or updating app dependencies) should be scheduled during off-peak hours to minimize disruption
+- The system must support automatic backups and a disaster recovery plan. Database backups should be automated at regular intervals (e.g., daily for production, weekly for development), and the system should be able to restore to a previous state in case of failure.
 
 Reference links:
 - [Azure Monitor Overview](https://learn.microsoft.com/en-us/azure/azure-monitor/overview)
@@ -254,7 +266,6 @@ Reference links:
 # Software Modelling
 
 ## Use Case and Sequential Model
-**TODO:** Add at least 3 use case and sequence diagram/s and explain each use case.
 
 ### Create Account
 | Use Case Name  | Create Account |
@@ -269,7 +280,7 @@ Reference links:
 | **API Endpoint** | POST /accounts |
 ![image](https://github.com/user-attachments/assets/a4bdc87a-ff82-4d9f-8ca4-855d37ee26ff)
 
-## Delete Account
+### Delete Account
 | Use Case Name  | Create Account |
 | -------------- | ------------- |
 | **Summary**    | The user requests to delete an existing bank account. |
@@ -283,7 +294,7 @@ Reference links:
 ![image](https://github.com/user-attachments/assets/dd740ce0-a7ba-4429-8010-7c2c92d0963a)
 
 
-## Update Account
+### Update Account
 | Use Case Name  | Update Account |
 | -------------- | ------------- |
 | **Summary**    | The user requests to update an existing bank account by modifying its name. |
@@ -307,13 +318,10 @@ Reference links:
 
 ## Test Plan
 ### Testing Approach
-The testing approach ensures that the backend API of the IE Bank Application works correctly. Both unit tests and functional tests will be implemented to cover different levels of the code. This testing plan enables catching errors early in the development cycle, providing confidence in the stability and correctness of the system.
-
-Unit Tests: These focus on individual components of the application, particularly testing the behavior of the Account model in isolation. Unit tests validate that each method and function performs correctly under various conditions without external dependencies like the database or the frontend.
-
-Functional Tests: These cover end-to-end functionality by simulating HTTP requests to the Flask API routes. Functional tests validate the interaction between the frontend and backend by ensuring the correct HTTP responses for operations like creating, updating, deleting, and fetching accounts.
-
-The testing strategy is automated using pytest to ensure that tests are easy to run and validate. Test coverage is enhanced using pytest-cov to ensure that all critical paths in the application are covered.
+We enabled testing to check that the backed correctly create requests and interacts with the database. Unit tests and functional tests were stablished to cover the different functionalities of the code. This testing will enable catching errors early on the development process and ensure the correct performance of the system. 
+Unit tests focus on testing the behavior of the account class. They will validate that the account created correctly and that all parameters are set respecting the conditions. These tests do not depend on frontend or backend interactions, it resides on backend performance. 
+Functional tests focus on simulating the fucntionalities of HTTP requests and validating if the frontend and database are responding correctly on actions such as create, delete, update and get accounts.
+For the testing, the system uses pytest to automate the different tests to run easily and provide straighforward validation.
 
 ### Tests to be Performed
 #### Unit Tests https://github.com/sofiav19/ie-bank-be-2024/blob/main/tests/unit/test_model.py
